@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MercaClick – Panel</title>
+<style>
+:root{--p:#7134e8;--d:#5930c5;--bg:#f7f5fb;--card:#fff;--ink:#211b2b;--muted:#756d80;--line:#e7e1ee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,Arial}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--p);color:white;padding:13px 3%;display:flex;gap:15px;align-items:center;position:sticky;top:0;z-index:5}.logo{font-weight:900;font-size:21px;white-space:nowrap}.search{background:white;border-radius:10px;padding:8px 12px;flex:1;max-width:600px}.search input{border:0;outline:0;width:90%;padding:3px}.top button{background:#ffffff20;color:white;border:1px solid #ffffff66;border-radius:9px;padding:9px}.layout{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:205px 1fr 245px;gap:18px}.side,.right,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;height:max-content}.side{position:sticky;top:80px}.nav{display:block;width:100%;text-align:left;border:0;background:none;padding:11px;border-radius:9px;font-weight:650;color:inherit}.nav.active,.nav:hover{background:#eadcff;color:var(--d)}.create,.primary{background:var(--d);color:white;border:0;border-radius:9px;padding:11px;font-weight:750}.create{width:100%;margin:12px 0}.cats{display:grid;grid-template-columns:1fr 1fr;gap:7px}.cat{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 3px;font-size:12px}.cat span{display:block;font-size:22px}.welcome{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.welcome h1{font-size:22px;margin:0}.muted{color:var(--muted)}.hero{background:linear-gradient(110deg,#4c23a5,#986cf0);color:white;border-radius:15px;padding:24px;margin-bottom:17px;display:flex;justify-content:space-between;align-items:center}.hero h2{margin:0 0 8px;font-size:23px}.hero button{background:white;color:var(--d);border:0;border-radius:9px;padding:10px;font-weight:800}.hero span{font-size:62px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.product{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;position:relative}.photo{height:155px;cursor:pointer;background:#eee}.photo img{width:100%;height:100%;object-fit:cover}.info{padding:10px}.name{font-weight:750;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.price{font-size:19px;font-weight:850;color:var(--d);margin:4px 0}.meta{font-size:11px;color:var(--muted)}.tag{font-size:10px;background:#f1eaff;color:var(--d);border-radius:20px;padding:3px 8px;display:inline-block;margin-top:7px}.heart{position:absolute;right:9px;top:9px;border:0;border-radius:50%;background:white;width:32px;height:32px;font-size:18px;color:#d43c72}.small{border:0;background:#f0eaff;color:var(--d);padding:7px 9px;border-radius:8px;font-size:11px;font-weight:700;margin:8px 4px 0 0}.message{padding:11px 0;border-top:1px solid var(--line);font-size:12px}.avatar{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eadcff;color:var(--d);font-weight:800;margin-right:7px}.stats{display:flex;justify-content:space-around;text-align:center;margin-top:12px}.stats b{display:block;font-size:17px}.empty{grid-column:1/-1;text-align:center;padding:35px;border:1px dashed #c9bdd8;border-radius:12px;color:var(--muted);background:white}.back{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}.back.open{display:flex}.modal{background:white;color:#211b2b;border-radius:15px;padding:20px;width:min(620px,100%);max-height:92vh;overflow:auto}.head{display:flex;justify-content:space-between;align-items:center}.head h2{margin:0 0 12px}.x{border:0;background:#eee;border-radius:8px;padding:7px 11px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-weight:700;font-size:12px}.field input,.field select,.field textarea{padding:10px;border:1px solid #d6cede;border-radius:8px;width:100%}.field textarea{min-height:85px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.light{background:#eee;color:#333;border:0;border-radius:9px;padding:10px}.preview img{width:90px;height:75px;object-fit:cover;border-radius:8px;margin-top:7px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#211b2b;color:white;border-radius:22px;padding:10px 17px;display:none;z-index:40}.settings{display:none;position:absolute;right:3%;top:57px;background:white;color:#222;padding:15px;border-radius:12px;box-shadow:0 8px 30px #0003}.settings.show{display:block}.settings label{display:block;padding:6px}.profile-avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #eadcff}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border-bottom:0}.modal .muted{display:block;margin:5px 0 12px}
+body.dark{--bg:#17131f;--card:#241e2e;--ink:#f5efff;--muted:#b6aabd;--line:#40364c;color:var(--ink)}body.dark .side,body.dark .right{background:var(--card)}body.dark .product{background:#241e2e;color:#f5efff}body.dark .cat{background:#30283b;color:white}body.dark .modal{background:#241e2e;color:white}body.dark .field input,body.dark .field textarea,body.dark .field select{background:#30283b;color:white}
+@media(max-width:1100px){.layout{grid-template-columns:180px 1fr}.right{grid-column:2}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:680px){.top{flex-wrap:wrap;gap:8px}.search{order:3;flex-basis:100%}.layout{display:flex;flex-direction:column;padding:10px}.side{position:static}.nav{display:inline-block;width:49%;font-size:12px}.cats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{height:125px}.hero{padding:16px}.hero span{font-size:40px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style></head><body>
+
+<header class="top">
+  <div class="logo">↗ MercaClick</div>
+  <label class="search">⌕ <input id="q" placeholder="Buscar productos, tiendas o categorías"></label>
+  <button id="gear" aria-label="Abrir configuración">⚙️ Configuración</button>
+  <button id="profileBtn">👤 Mi perfil</button>
+  <button id="logoutBtn" style="background:#ff4d4d;border:0;">🚪 Salir</button>
+</header>
+
+<div class="layout"><aside class="side">
+<button class="nav active" data-view="Inicio">🏠 Inicio</button><button class="nav" data-view="Explorar categorías">▦ Explorar categorías</button><button class="nav" data-view="Mis publicaciones">▤ Mis publicaciones</button><button class="nav" data-view="Mis favoritos">♡ Mis favoritos</button><button class="nav" data-view="Mensajes">✉ Mensajes</button><button class="create" id="create">＋ Crear publicación</button><b class="muted">CATEGORÍAS</b><div class="cats"><button class="cat" data-cat="Electrónica"><span>💻</span>Electrónica</button><button class="cat" data-cat="Hogar"><span>🪴</span>Hogar</button><button class="cat" data-cat="Moda"><span>🛍️</span>Moda</button><button class="cat" data-cat="Deporte"><span>⚽</span>Deporte</button><button class="cat" data-cat="Mascotas"><span>🐾</span>Mascotas</button><button class="cat" data-cat="Otros"><span>📦</span>Otros</button></div></aside>
+<main><div class="welcome"><div><h1 id="title">Descubre productos cerca de ti</h1><span class="muted" id="subtitle">Compra y vende en tu comunidad.</span></div><select id="sort"><option value="recent">Más recientes</option><option value="low">Menor precio</option><option value="high">Mayor precio</option></select></div>
+<section class="hero" id="hero"><div><h2>¡Compra, vende y conecta con tu comunidad!</h2><p>Encuentra oportunidades cerca de ti.</p><button id="heroCreate">Publicar un producto</button></div><span>🛍️</span></section><div class="welcome"><b id="section">Productos destacados</b><span class="muted" id="count"></span></div><div class="grid" id="products"></div></main>
+<aside class="right"><h3>✉ Mensajes recientes</h3><div id="messages"></div><hr><h3>Mi perfil</h3><div><span class="avatar" id="initial">U</span><b id="pname">Usuario MercaClick</b><div class="muted" id="handle">@usuario</div></div><div class="stats"><div><b id="posts">0</b><small>Publicaciones</small></div><div><b id="favs">0</b><small>Favoritos</small></div><div><b id="msgs">0</b><small>Mensajes</small></div></div><button class="small" id="editProfile">Editar perfil</button></aside></div>
+<div class="back" id="back"><section class="modal" id="modal"></section></div><div class="toast" id="toast"></div>
+
+<script>
+// VALIDACIÓN DE SESIÓN AL CARGAR LA PÁGINA
+let activeSession=null, users=[];
+try{activeSession=JSON.parse(localStorage.getItem('mercaclick_session_v1')||'null')}catch{}
+if(!activeSession){window.location.href='index.html';}
+try{users=JSON.parse(localStorage.getItem('mercaclick_users_v1')||'[]');if(!Array.isArray(users))users=[]}catch{users=[]}
+const activeUser = users.find(u => u.correo === (activeSession?.email||activeSession?.correo)) || { nombre:'Usuario MercaClick', handle:'@usuario', ciudad:'Michoacán, México', bio:'' };
+
+const imgs=['photo-1511707171634-5f897ff02aa9','photo-1496181133206-80ce9b88a853','photo-1542291026-7eec264c27ff','photo-1505693416388-ac5ce068fe85','photo-1523275335684-37898b6baf30'];
+const img=i=>`https://images.unsplash.com/${i}?w=900&auto=format&fit=crop&q=80`;
+
+const seed={
+  products:[
+    {id:'demo0',name:'Smartphone moderno',price:3200,category:'Electrónica',city:'Morelia, Michoacán',description:'Teléfono liberado.',image:img(imgs[0]),owner:'demo',seller:'Carlos',created:Date.now()},
+    {id:'demo1',name:'Laptop para trabajo',price:7800,category:'Electrónica',city:'Maravatío, Michoacán',description:'Laptop ideal para escuela.',image:img(imgs[1]),owner:'demo',seller:'Ana',created:Date.now()-60000}
+  ],
+  favorites:[],
+  messages:[{id:'m1',name:'Andrea López',text:'Hola, ¿todavía está disponible?',product:'Smartphone moderno',time:Date.now()}],
+  profile:{name: activeUser.nombre, handle: activeUser.handle, city: activeUser.ciudad, bio: activeUser.bio, avatar: activeUser.avatar || ''},
+  settings:{dark:false,contrast:false,reduceMotion:false,fontScale:100,accent:'purple',notifications:{messages:true,favorites:true,updates:true},privacy:'public'}
+};
+
+const KEY='mercaclick_complete_v1';
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed);if(!db||typeof db!=='object')db=structuredClone(seed)}catch{db=structuredClone(seed)}
+// Restore demo products only if stored catalog is empty; preserve all user entries.
+if(!Array.isArray(db.products)) db.products=[];
+if(db.products.length===0) db.products=seed.products.slice();
+if(!Array.isArray(db.favorites)) db.favorites=[];
+if(!Array.isArray(db.messages)) db.messages=seed.messages.slice();
+db.settings={...seed.settings,...(db.settings||{})};
+db.profile = { ...seed.profile, ...(db.profile||{}), name: activeUser.nombre || db.profile?.name || seed.profile.name, handle: activeUser.handle || db.profile?.handle || seed.profile.handle, city: activeUser.ciudad || db.profile?.city || seed.profile.city, avatar: activeUser.avatar || db.profile?.avatar || '' };
+
+let view='Inicio',cat='',editId=null,replyId=null,photo='',profilePhoto='',profileCover='';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),cash=n=>Number(n).toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
+
+function save(){localStorage.setItem(KEY,JSON.stringify(db));stats()}
+function notify(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(notify.t);notify.t=setTimeout(()=>$('toast').style.display='none',2300)}
+
+function stats(){ 
+  $('pname').textContent=db.profile.name;
+  $('handle').textContent=db.profile.handle;
+  $('initial').textContent=db.profile.avatar?'':(db.profile.name||'U')[0].toUpperCase();
+  if(db.profile.avatar)$('initial').innerHTML=`<img src="${esc(db.profile.avatar)}" alt="Foto" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+  $('posts').textContent=db.products.filter(p=>p.owner==='mine').length;
+  $('favs').textContent=db.favorites.length;
+  $('msgs').textContent=db.messages.length
+}
+
+function render(){
+  let term=$('q').value.toLowerCase().trim(),a=db.products.filter(p=>(!term||[p.name,p.category,p.city,p.description].join(' ').toLowerCase().includes(term))&&(!cat||p.category===cat));
+  if(view==='Mis publicaciones')a=a.filter(p=>p.owner==='mine');
+  if(view==='Mis favoritos')a=a.filter(p=>db.favorites.includes(p.id));
+  if(view==='Mensajes'){a=[]}
+  if(view==='Explorar categorías'&&!cat){a=[]}
+  if($('sort').value==='low')a.sort((x,y)=>x.price-y.price);
+  else if($('sort').value==='high')a.sort((x,y)=>y.price-x.price);
+  else a.sort((x,y)=>y.created-x.created);
+
+  let title=cat||view;
+  $('title').textContent=title==='Inicio'?'Descubre productos cerca de ti':title;
+  $('section').textContent=cat?'Productos de '+cat:view==='Inicio'?'Productos destacados':title;
+  $('hero').style.display=view==='Inicio'&&!cat?'flex':'none';
+  $('count').textContent=a.length+' productos';
+  $('products').innerHTML=a.length?a.map(p=>`<article class="product"><button class="heart" data-fav="${esc(p.id)}">${db.favorites.includes(p.id)?'♥':'♡'}</button><div class="photo" data-detail="${esc(p.id)}"><img src="${esc(p.image)}" alt="${esc(p.name)}"></div><div class="info"><div class="name" data-detail="${esc(p.id)}">${esc(p.name)}</div><div class="price">${cash(p.price)}</div><div class="meta">📍 ${esc(p.city)} · ${esc(p.seller)}</div><span class="tag">${esc(p.category)}</span>${p.owner==='mine'?`<div><button class="small" data-edit="${esc(p.id)}">Editar</button><button class="small" data-del="${esc(p.id)}">Eliminar</button></div>`:''}</div></article>`).join(''):(view==='Mensajes'?'<div class="empty">✉️<br><b>Centro de mensajes</b><br>Selecciona una publicación y usa Contactar vendedor para iniciar una consulta.</div>':view==='Explorar categorías'&&!cat?'<div class="empty">▦<br><b>Explora las categorías</b><br>Selecciona una categoría del panel izquierdo.</div>':'<div class="empty">🙌<br><b>No encontramos productos</b><br>Prueba otra búsqueda o publica el primero.</div>');
+  $('messages').innerHTML=db.messages.slice(0,3).map(m=>`<div class="message"><b><span class="avatar">${esc(m.name[0])}</span>${esc(m.name)}</b><p>${esc(m.text)}<br><span class="muted">Sobre: ${esc(m.product||'Consulta')}</span></p></div>`).join('')||'<p class="muted">Sin mensajes por ahora.</p>';
+  stats();
+}
+
+function closeModal(){$('back').classList.remove('open');$('modal').innerHTML=''}
+function openModal(content){$('modal').innerHTML=content;$('back').classList.add('open')}
+$('back').addEventListener('click',e=>{if(e.target===$('back'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function openSettings(){
+  const st=db.settings;
+  openModal(`<div class="head"><h2>⚙️ Configuración</h2><button class="x" id="closeSettings">✕</button></div>
+  <p class="muted">Personaliza cómo se ve y cómo funciona MercaClick en este dispositivo.</p>
+  <div class="setting-row"><div><b>Modo oscuro</b><div class="muted">Usar una apariencia oscura.</div></div><input id="setDark" type="checkbox" ${st.dark?'checked':''}></div>
+  <div class="setting-row"><div><b>Alto contraste</b><div class="muted">Aumenta el contraste de la interfaz.</div></div><input id="setContrast" type="checkbox" ${st.contrast?'checked':''}></div>
+  <div class="setting-row"><div><b>Reducir animaciones</b><div class="muted">Reduce movimientos y transiciones.</div></div><input id="setMotion" type="checkbox" ${st.reduceMotion?'checked':''}></div>
+  <div class="setting-row"><div><b>Tamaño del texto</b><div class="muted">Ajusta la lectura (${st.fontScale||100}%).</div></div><select id="setFont"><option value="90" ${(st.fontScale||100)==90?'selected':''}>Pequeño</option><option value="100" ${(st.fontScale||100)==100?'selected':''}>Normal</option><option value="110" ${(st.fontScale||100)==110?'selected':''}>Grande</option><option value="120" ${(st.fontScale||100)==120?'selected':''}>Muy grande</option></select></div>
+  <div class="setting-row"><div><b>Notificaciones</b><div class="muted">Mensajes, favoritos y novedades.</div></div><input id="setNotifications" type="checkbox" ${st.notifications?.messages!==false?'checked':''}></div>
+  <div class="setting-row"><div><b>Privacidad del perfil</b><div class="muted">Controla quién puede ver tu perfil.</div></div><select id="setPrivacy"><option value="public" ${st.privacy==='public'?'selected':''}>Público</option><option value="private" ${st.privacy==='private'?'selected':''}>Privado</option></select></div>
+  <div class="actions"><button class="light" id="cancelSettings">Cancelar</button><button class="primary" id="saveSettings">Guardar cambios</button></div>`);
+  $('closeSettings').onclick=closeModal;$('cancelSettings').onclick=closeModal;
+  $('saveSettings').onclick=()=>{
+    st.dark=$('setDark').checked;st.contrast=$('setContrast').checked;st.reduceMotion=$('setMotion').checked;st.fontScale=Number($('setFont').value);
+    st.notifications=st.notifications||{};st.notifications.messages=$('setNotifications').checked;st.notifications.favorites=$('setNotifications').checked;st.notifications.updates=$('setNotifications').checked;st.privacy=$('setPrivacy').value;
+    applySettings();save();closeModal();notify('Configuración guardada');
+  };
+}
+function applySettings(){
+  document.body.classList.toggle('dark',!!db.settings.dark);
+  document.body.style.fontSize=(db.settings.fontScale||100)+'%';
+  document.body.style.filter=db.settings.contrast?'contrast(1.12)':'';
+  document.documentElement.style.scrollBehavior=db.settings.reduceMotion?'auto':'smooth';
+}
+function openProfile(){
+  const p=db.profile;
+  openModal(`<div class="head"><h2>👤 Mi perfil</h2><button class="x" id="closeProfile">✕</button></div>
+  <div style="text-align:center;margin:12px 0 18px"><img class="profile-avatar" id="avatarPreview" src="${p.avatar||''}" alt="Foto de perfil"><div><label for="profileAvatarFile" class="small" style="display:inline-block;cursor:pointer">Cambiar foto</label><input id="profileAvatarFile" type="file" accept="image/*" style="display:none"><button class="small" id="removeAvatar">Quitar foto</button></div></div>
+  <div class="fields"><div class="field"><label>Nombre</label><input id="profileName" maxlength="70" value="${esc(p.name)}"></div><div class="field"><label>Usuario</label><input id="profileHandle" maxlength="30" value="${esc(p.handle)}"></div><div class="field full"><label>Ciudad</label><input id="profileCity" maxlength="100" value="${esc(p.city)}"></div><div class="field full"><label>Biografía</label><textarea id="profileBio" maxlength="300">${esc(p.bio||'')}</textarea></div></div>
+  <p class="muted">Tu información se guarda localmente en este navegador.</p><div class="actions"><button class="light" id="cancelProfile">Cancelar</button><button class="primary" id="saveProfile">Guardar perfil</button></div>`);
+  let newAvatar=p.avatar||'';
+  $('closeProfile').onclick=closeModal;$('cancelProfile').onclick=closeModal;
+  $('profileAvatarFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){notify('Selecciona una imagen válida');return}if(f.size>2*1024*1024){notify('La imagen debe pesar menos de 2 MB');return}newAvatar=await resizeAvatar(f);$('avatarPreview').src=newAvatar};
+  $('removeAvatar').onclick=()=>{newAvatar='';$('avatarPreview').src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2296%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%23eadcff%22/%3E%3C/svg%3E'};
+  $('saveProfile').onclick=()=>{
+    const name=$('profileName').value.trim(),handle=$('profileHandle').value.trim(),city=$('profileCity').value.trim();
+    if(!name||!handle){notify('Nombre y usuario son obligatorios');return}
+    db.profile={...db.profile,name,handle:handle.startsWith('@')?handle:'@'+handle.replace(/^@+/,''),city,bio:$('profileBio').value.trim(),avatar:newAvatar};
+    // Sincroniza los datos del perfil con el usuario autenticado.
+    const list=JSON.parse(localStorage.getItem('mercaclick_users_v1')||'[]');
+    const idx=list.findIndex(u=>u.correo===(activeSession?.email||activeSession?.correo));
+    if(idx>=0){list[idx]={...list[idx],nombre:name,handle:db.profile.handle,ciudad:city,bio:db.profile.bio,avatar:newAvatar};localStorage.setItem('mercaclick_users_v1',JSON.stringify(list))}
+    save();closeModal();notify('Perfil actualizado');
+  };
+}
+function resizeAvatar(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),size=320;c.width=size;c.height=size;const ctx=c.getContext('2d'),scale=Math.max(size/im.width,size/im.height),w=im.width*scale,h=im.height*scale;ctx.drawImage(im,(size-w)/2,(size-h)/2,w,h);resolve(c.toDataURL('image/jpeg',.82))};im.onerror=reject;im.src=reader.result};reader.onerror=reject;reader.readAsDataURL(file)})}
+function setView(v){view=v;cat='';document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render()}
+
+
+function openProductForm(product=null){
+ const editing=!!product;
+ openModal(`<div class="head"><h2>${editing?'Editar publicación':'Crear publicación'}</h2><button class="x" id="prodClose">✕</button></div>
+ <div class="fields"><div class="field full"><label>Nombre del producto *</label><input id="prodName" maxlength="100" value="${esc(product?.name||'')}"></div>
+ <div class="field"><label>Precio (MXN) *</label><input id="prodPrice" type="number" min="0" step="1" value="${product?.price??''}"></div>
+ <div class="field"><label>Categoría</label><select id="prodCat">${['Electrónica','Hogar','Moda','Deporte','Mascotas','Otros'].map(c=>`<option ${product?.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+ <div class="field full"><label>Ciudad</label><input id="prodCity" maxlength="100" value="${esc(product?.city||db.profile.city||'')}"></div>
+ <div class="field full"><label>Descripción</label><textarea id="prodDesc" maxlength="1000">${esc(product?.description||'')}</textarea></div>
+ <div class="field full"><label>URL de imagen (opcional)</label><input id="prodImage" type="url" placeholder="https://..." value="${esc(product?.image||'')}"></div></div>
+ <p class="muted">Las publicaciones de este prototipo se guardan en este navegador.</p><div class="actions"><button class="light" id="prodCancel">Cancelar</button><button class="primary" id="prodSave">${editing?'Guardar':'Publicar'}</button></div>`);
+ $('prodClose').onclick=closeModal;$('prodCancel').onclick=closeModal;
+ $('prodSave').onclick=()=>{
+  const name=$('prodName').value.trim(),price=Number($('prodPrice').value);
+  if(!name||$('prodPrice').value===''||!Number.isFinite(price)||price<0){notify('Indica nombre y precio válido');return}
+  const item={id:product?.id||'p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name,price,category:$('prodCat').value,city:$('prodCity').value.trim()||'Ubicación no indicada',description:$('prodDesc').value.trim(),image:$('prodImage').value.trim()||img(imgs[2]),owner:'mine',seller:db.profile.name,created:product?.created||Date.now()};
+  if(editing){const i=db.products.findIndex(x=>x.id===product.id);if(i>=0)db.products[i]=item}else db.products.unshift(item);
+  save();closeModal();setView(editing?'Mis publicaciones':'Inicio');notify(editing?'Publicación actualizada':'Producto publicado');
+ };
+}
+function showProduct(id){
+ const p=db.products.find(x=>x.id===id);if(!p)return;
+ openModal(`<div class="head"><h2>${esc(p.name)}</h2><button class="x" id="detailClose">✕</button></div><img src="${esc(p.image)}" alt="${esc(p.name)}" style="width:100%;max-height:260px;object-fit:contain;border-radius:10px"><h2 style="color:var(--d)">${cash(p.price)}</h2><p>${esc(p.description||'Sin descripción')}</p><p class="muted">📍 ${esc(p.city)} · ${esc(p.seller)}</p><span class="tag">${esc(p.category)}</span><div class="actions"><button class="light" id="detailFav">${db.favorites.includes(p.id)?'Quitar favorito':'Añadir a favoritos'}</button>${p.owner!=='mine'?'<button class="primary" id="contactSeller">Contactar vendedor</button>':''}</div>`);
+ $('detailClose').onclick=closeModal;
+ $('detailFav').onclick=()=>{toggleFav(p.id);showProduct(id)};
+ if($('contactSeller'))$('contactSeller').onclick=()=>{db.messages.unshift({id:'msg_'+Date.now(),name:p.seller,text:'Quiero información sobre este producto.',product:p.name,time:Date.now(),owner:p.owner});save();closeModal();notify('Consulta guardada en el prototipo')};
+}
+function toggleFav(id){const i=db.favorites.indexOf(id);if(i>=0)db.favorites.splice(i,1);else db.favorites.push(id);save();render()}
+$('products').addEventListener('click',e=>{
+ const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();toggleFav(fav.dataset.fav);return}
+ const edit=e.target.closest('[data-edit]');if(edit){openProductForm(db.products.find(p=>p.id===edit.dataset.edit));return}
+ const del=e.target.closest('[data-del]');if(del){const id=del.dataset.del;if(confirm('¿Eliminar esta publicación?')){db.products=db.products.filter(p=>p.id!==id);save();render();notify('Publicación eliminada')}return}
+ const detail=e.target.closest('[data-detail]');if(detail)showProduct(detail.dataset.detail);
+});
+$('create').onclick=()=>openProductForm();$('heroCreate').onclick=()=>openProductForm();
+
+$('gear').onclick=openSettings;
+$('profileBtn').onclick=openProfile;
+$('editProfile').onclick=openProfile;
+$('initial').onclick=openProfile;
+$('logoutBtn').onclick=()=>{localStorage.removeItem('mercaclick_session_v1');window.location.href='index.html'};
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
+$('q').oninput=render;$('sort').onchange=render;
+applySettings();
+save();
+render();
+</script>
+</body>
+</html>

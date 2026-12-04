@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MercaClick – Crear perfil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --morado:#5B35C9; --morado-osc:#4527A0; --morado-claro:#7B4DFF; --lavanda:#E1DAFB; --linea:#B9A9F4;
+  --texto:#222; --gris:#8a8a8a; --azul:#1E88E5;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;font-family:Roboto,Arial,sans-serif;background:#fff;color:var(--texto);display:flex;flex-direction:column}
+header{height:64px;border-bottom:1px solid #999;display:flex;align-items:center;justify-content:space-between;padding:0 32px 0 12px;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:6px;color:var(--morado);font-weight:700;font-size:23px;background:none;border:0;cursor:pointer;font-family:inherit}
+.acceso{display:flex;align-items:center;gap:20px;font-size:14px}
+.btn-sesion{font:500 11px Roboto,sans-serif;color:var(--morado-osc);background:#fff;border:2px solid var(--morado-claro);border-radius:8px;padding:0 26px;height:26px;cursor:pointer;transition:.15s}
+.btn-sesion:hover{background:var(--morado-claro);color:#fff}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:26px 16px 60px}
+.pasos{display:flex;justify-content:center;margin-bottom:34px}
+.paso{width:127px;display:flex;flex-direction:column;align-items:center;position:relative;background:none;border:0;font-family:inherit;padding:0;cursor:default}
+.paso .n{width:28px;height:28px;border-radius:50%;background:var(--lavanda);color:var(--morado);font-size:13px;font-weight:700;display:grid;place-items:center;position:relative;z-index:1;transition:.2s}
+.paso:not(:last-child)::after{content:"";position:absolute;top:13px;left:50%;width:100%;height:2px;background:var(--linea)}
+.paso .t{margin-top:10px;font-size:10.5px;font-weight:700;color:#111;white-space:nowrap}
+.paso.act .n,.paso.hecho .n{background:var(--morado-claro);color:#fff}
+.paso.act .t{color:var(--morado-claro)}
+.paso.hecho{cursor:pointer}
+.paso.hecho:hover .n{background:var(--morado-osc)}
+h1{margin:0;font-size:40px;font-weight:700;color:var(--morado-osc);text-align:center;line-height:1.2}
+.sub{margin:6px 0 0;font-size:22px;text-align:center}
+.peq{margin:12px 0 0;font-size:12px;text-align:center}
+.tarjetas{display:flex;gap:74px;justify-content:center;margin-top:50px;flex-wrap:wrap}
+.tarjeta{width:402px;height:254px;border:1px solid var(--gris);border-radius:60px;padding:28px 24px 0;display:flex;flex-direction:column;align-items:center;background:#fff;transition:box-shadow .2s,border-color .2s,transform .2s}
+.tarjeta:hover{border-color:var(--morado-claro);box-shadow:0 6px 22px rgba(91,53,201,.18);transform:translateY(-2px)}
+.tarjeta.sel{border-color:var(--morado-claro);box-shadow:0 0 0 2px var(--morado-claro)}
+.tarjeta h2{margin:0;font-size:29px;font-weight:700;color:var(--morado-osc)}
+.fila{display:flex;align-items:center;gap:16px;margin-top:8px;flex:1}
+.fila svg{flex-shrink:0}
+.fila p{margin:0;font-size:16px;line-height:1.7;max-width:190px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;font:400 16px Roboto,sans-serif;color:#fff;background:linear-gradient(90deg,#6A45E0,#5230BE);border:0;border-radius:10px;height:42px;padding:0 40px;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.tarjeta .btn{width:170px;margin-bottom:26px;padding:0}
+.btn-sec{background:#fff;color:var(--morado-osc);border:2px solid var(--morado-claro)}
+.btn-sec:hover{background:var(--lavanda);filter:none}
+.form{width:100%;max-width:460px;margin-top:34px;display:flex;flex-direction:column;gap:16px}
+.form label{font-size:14px;font-weight:500;color:var(--morado-osc);display:flex;flex-direction:column;gap:6px}
+.form input{font:400 16px Roboto,sans-serif;padding:11px 14px;border:1px solid var(--gris);border-radius:12px;background:#fff;color:var(--texto)}
+.acciones{display:flex;gap:14px;justify-content:center;margin-top:10px}
+.error{color:#c62828;font-size:13px;text-align:center;min-height:16px;margin:0}
+.sub.chico{font-size:17px}
+.ancho{width:100%;max-width:700px;margin-top:24px}
+.ancho.est{max-width:480px}
+.tarjeta-form{border:1px solid #bdbdd0;border-radius:40px;padding:24px 36px 30px;background:#fff}
+.sec{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#222;margin:0 0 14px}
+.sec.dom{margin-top:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+.span2{grid-column:1/-1}
+.cmp{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:500;color:#222;min-width:0}
+.req{color:#c62828;font-style:normal}
+.entrada{position:relative;display:block}
+.entrada input,.entrada textarea{width:100%;height:40px;border:1px solid #8f8fb0;border-radius:20px;padding:0 40px 0 16px;font:400 15px Roboto,sans-serif;background:#fff;color:var(--texto);transition:border-color .15s,box-shadow .15s}
+.entrada textarea{height:auto;min-height:92px;border-radius:18px;padding:10px 16px;resize:vertical;display:block}
+.entrada input:focus,.entrada textarea:focus{outline:0;border-color:var(--morado-claro);box-shadow:0 0 0 3px rgba(123,77,255,.18)}
+.entrada input[type=date]{padding-right:12px}
+.entrada .ico{position:absolute;right:14px;top:20px;transform:translateY(-50%);pointer-events:none;display:flex}
+.inv .entrada input,.inv .entrada textarea{border-color:#c62828;box-shadow:0 0 0 3px rgba(198,40,40,.12)}
+.perfil{display:grid;grid-template-columns:120px 1fr;gap:12px 26px;align-items:start}
+.foto{width:104px;height:104px;border-radius:50%;border:0;background:#D9D1F7;color:var(--morado);font:700 11px Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;overflow:hidden;padding:0;transition:.15s}
+.foto:hover{background:#cbbff5}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.der{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cats{display:flex;gap:26px;flex-wrap:wrap;margin-top:4px}
+.cat{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 11px Roboto,sans-serif;color:#444;cursor:pointer;padding:0}
+.cat .c{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:3px solid transparent;transition:.15s;position:relative}
+.cat .bd{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:var(--morado-claro);border:2px solid #fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:.15s}
+.cat[aria-pressed=true] .bd{opacity:1;transform:scale(1)}
+.cat:hover .c{transform:scale(1.06)}
+.cat[aria-pressed=true] .c{border-color:var(--morado-claro)}
+.cat[aria-pressed=true]{color:var(--morado-osc);font-weight:700}
+.hint{font-size:11px;font-weight:400;color:#666}
+.cnt{text-align:right}
+.quitar{margin:8px 0 0 6px;background:none;border:0;color:var(--morado);font:500 11px Roboto,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.quitar[hidden]{display:none}
+.verif{display:grid;grid-template-columns:150px 1fr;gap:12px 24px;align-items:start}
+.verif .ilus{width:140px;height:140px;border-radius:50%;background:#E6E0FA;display:grid;place-items:center}
+.aviso{margin-top:26px;border:1px solid #9a9ab5;border-radius:14px;padding:22px 26px;display:flex;align-items:center;gap:22px;background:#fafaff}
+.aviso b{display:block;font-size:13px;color:var(--morado-osc);margin-bottom:4px}
+.aviso span{font-size:12px;color:#444}
+.chk{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#444;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--morado-claro)}
+.acciones.amplio{justify-content:space-between;margin-top:18px;padding:0 20px}
+.btn.btn-sec{padding:0 28px;height:34px;font-size:14px}
+.acciones.amplio .btn:not(.btn-sec){height:34px;font-size:14px;padding:0 34px}
+.fin{border:1px solid #9a9ab5;border-radius:14px;padding:18px 28px 26px;background:#fff}
+.fin .sec{font-size:12px;margin:0 0 14px}
+.fin h2{margin:0 0 16px;font-size:22px;color:var(--morado-osc)}
+.fin .cuerpo{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.lista3{display:flex;flex-direction:column;gap:14px;flex:1;min-width:230px}
+.p3{display:flex;gap:14px;align-items:flex-start;font-size:12.5px;color:#444}
+.p3 .num{width:24px;height:24px;border-radius:50%;background:var(--lavanda);color:var(--morado);font-weight:700;font-size:12px;display:grid;place-items:center;flex-shrink:0}
+.p3 b{display:block;font-size:13px;color:#111}
+.correo{margin-top:22px;background:#E6E0FA;border-radius:6px;padding:14px 20px;display:flex;gap:14px;align-items:center;font-size:12.5px}
+.correo b{display:block;color:var(--morado-osc);font-size:13px}
+@media (max-width:640px){.verif{grid-template-columns:1fr;justify-items:center}.verif .der{width:100%}.aviso{flex-direction:column;text-align:center}.grid{grid-template-columns:1fr}.perfil{grid-template-columns:1fr;justify-items:center}.perfil .der{width:100%}.tarjeta-form{padding:20px 18px 24px;border-radius:28px}.acciones.amplio{padding:0}h1{font-size:32px}.sub{font-size:18px}.pasos{transform:scale(.62);margin:0 -90px 14px}.tarjetas{gap:24px}.tarjeta{width:100%;max-width:402px}header{padding-right:14px}.acceso span{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <button class="logo" id="logo" onclick="location.href='index.html'">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5B35C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14h22l1.5 21h-25z"/><path d="M14 14c0-6 3-9 6-9s6 3 6 9"/><path d="M12 29l6-7 4 4 8-10"/><path d="M25 16h5v5"/><path d="M31 3l.8 2.2M36 7l-2 1.2M34 2l-1 2"/></svg>
+    MercaClick
+  </button>
+  <div class="acceso"><span>¿Ya tienes cuenta?</span><button class="btn-sesion" onclick="location.href='index.html'">Iniciar Sesión</button></div>
+</header>
+
+<main>
+  <nav class="pasos" id="pasos"></nav>
+  <section id="vista" style="width:100%;display:flex;flex-direction:column;align-items:center"></section>
+</main>
+<div class="pie"></div>
+
+<script>
+const PASOS=["Tipo de perfil","Datos personales","Personaliza tu perfil","Verificación","Resumen"];
+const flecha='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const estado={paso:1,perfil:null,datos:{}};
+const $=s=>document.querySelector(s);
+
+const avatarPersona=`<svg width="112" height="112" viewBox="0 0 112 112"><defs><clipPath id="cp"><circle cx="56" cy="56" r="45"/></clipPath></defs><circle cx="56" cy="56" r="49" fill="#fff" stroke="#D9CFF7" stroke-width="4"/><circle cx="56" cy="56" r="45" fill="#E9E3FB"/><g clip-path="url(#cp)"><path d="M30 60c0-24 11-36 26-36s26 12 26 36v30H30z" fill="#1F1752"/><rect x="50" y="62" width="12" height="18" fill="#F4A77C"/><ellipse cx="56" cy="52" rx="14" ry="19" fill="#F9B48A"/><path d="M41 48c2-14 9-20 18-20 8 0 13 6 13 14-8-2-15-6-19-12-3 8-7 14-12 18z" fill="#1F1752"/><path d="M26 112c0-22 12-32 30-32s30 10 30 32z" fill="#7B2FF2"/></g></svg>`;
+const avatarTienda=`<svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="49" fill="#fff" stroke="#7B2FF2" stroke-width="4"/><rect x="30" y="52" width="52" height="34" fill="#F2A877" stroke="#3A1D5C" stroke-width="3"/><rect x="49" y="64" width="14" height="22" rx="7" fill="#F2A877" stroke="#3A1D5C" stroke-width="3"/><path d="M26 36h60l5 20c0 5-4 8-8 8s-8-3-8-8c0 5-4 8-8 8s-8-3-8-8c0 5-4 8-8 8s-8-3-8-8c0 5-4 8-8 8s-8-3-8-8z" fill="#6A2FE0" stroke="#3A1D5C" stroke-width="3"/><path d="M32 36l-4-12h56l-4 12" fill="#6A2FE0" stroke="#3A1D5C" stroke-width="3"/></svg>`;
+
+const esTienda=()=>estado.perfil==='tienda';
+const hoy=new Date().toISOString().slice(0,10);
+const sv=(b,extra='')=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B35C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${b}</svg>`;
+const ico={
+ user:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>'),
+ pin:sv('<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>'),
+ mail:sv('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>','style="width:18px;height:18px"'),
+ phone:sv('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>','style="width:18px;height:18px"'),
+ foto:sv('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/>','style="width:30px;height:30px"')
+};
+const flechaIzq='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const iconoCat={
+ 'Electrónica':['#1565A0','<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/><path d="M10 8.5h4"/>'],
+ 'Ropa':['#B83F3A','<path d="M8 3L3 6l2.5 4L8 9v12h8V9l2.5 1L21 6l-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/>'],
+ 'Hogar':['#237A4B','<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'],
+ 'Deportes':['#A8740A','<circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4H9.8l-1.3-4z"/>']
+};
+const catIco=n=>`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${iconoCat[n][0]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${iconoCat[n][1]}</svg>`;
+const checkMini='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ilusTel=`<svg width="104" height="104" viewBox="0 0 104 104" fill="none"><rect x="32" y="14" width="34" height="62" rx="6" stroke="#2B3FB5" stroke-width="4"/><path d="M44 21h10" stroke="#2B3FB5" stroke-width="3"/><circle cx="49" cy="68" r="2.5" fill="#2B3FB5"/></svg>`;
+const ilusSms=`<svg width="86" height="64" viewBox="0 0 86 64" fill="none" stroke="#2B3FB5" stroke-width="4"><rect x="6" y="10" width="54" height="42" rx="6"/><path d="M8 14l25 20 25-20"/></svg>`;
+
+// Agregado el campo password en F2
+const F2=[
+ {id:'nombre',et:'Nombre completo',ph:'Nombre y apellidos'},
+ {id:'publico',et:'Nombre público',ph:'Cómo te verán los demás'},
+ {id:'nacimiento',et:'Fecha de nacimiento',tipo:'date'},
+ {id:'telefono',et:'Teléfono',tipo:'tel',ph:'10 dígitos',ico:'phone',max:10,num:1},
+ {id:'correo',et:'Correo electrónico',tipo:'email',ph:'correo@ejemplo.com',ico:'mail',span:1},
+ {id:'password',et:'Contraseña',tipo:'password',ph:'Crea una contraseña',span:1},
+ {id:'calle',et:'Calle y número',ph:'Ej. Av. Principal 123',span:1,dom:1},
+ {id:'colonia',et:'Colonia o comunidad',span:1,dom:1},
+ {id:'ciudad',et:'Ciudad o municipio',dom:1},
+ {id:'cp',et:'Código postal',ph:'5 dígitos',max:5,num:1,dom:1}
+];
+const F3=()=>esTienda()?[
+ {id:'nombreTienda',et:'Nombre público de la tienda',ph:'Ej. Abarrotes La Esquina'},
+ {id:'descripcion',et:'Descripción',tipo:'area',ph:'Cuenta qué vende tu negocio'},
+ {id:'zona',et:'Zona donde vendes',ph:'Ej. Colonia, ciudad o región'}
+]:[
+ {id:'perfilNombre',et:'Nombre público',ph:'Cómo te verán los demás'},
+ {id:'descripcion',et:'Descripción',tipo:'area',ph:'Cuéntanos un poco sobre ti'}
+];
+const F4=[{id:'telVerif',et:'Número de teléfono',tipo:'tel',ph:'10 dígitos',max:10,num:1,ico:'phone',hint:'Debe ser un número válido de México'}];
+const camposPaso=n=>n===2?F2:n===3?F3():n===4?F4:[];
+const CATS=[['Electrónica','#CDEBF5'],['Ropa','#F7B5B0'],['Hogar','#B9EBC4'],['Deportes','#F8E27A']];
+const titulos={
+ 2:['Tus datos personales','Completa los datos para crear tu perfil en MercaClick'],
+ 3:['Personaliza tu perfil','Completa los datos para crear tu perfil en MercaClick'],
+ 4:['Verifica tu teléfono','Te enviaremos un código de 6 dígitos para confirmar tu número de teléfono.'],
+ 5:['¡Revisa tu información!','Confirma que tus datos son correctos para finalizar tu registro.']
+};
+
+const ilusFin=`<svg width="130" height="130" viewBox="0 0 130 130" fill="none"><circle cx="65" cy="65" r="62" fill="#DDD5FA"/><circle cx="58" cy="48" r="13" stroke="#5B35C9" stroke-width="5"/><path d="M34 84c0-13 10-20 24-20" stroke="#5B35C9" stroke-width="5"/></svg>`;
+const resumenFinal=()=>`<div class="fin"><h3 class="sec">${ico.user} ${esTienda()?'Perfil público de tu tienda':'Tu perfil público'}</h3><h2>¿Qué sigue ahora?</h2>
+<div class="cuerpo">${ilusFin}<div class="lista3">
+<div class="p3"><span class="num">1</span><div><b>Guardaremos tu perfil</b>Se creará tu cuenta inmediatamente.</div></div>
+<div class="p3"><span class="num">2</span><div><b>Entrada automática al menú</b>Accederás a la plataforma de MercaClick.</div></div>
+<div class="p3"><span class="num">3</span><div><b>¡Comienza a explorar!</b>Ya podrás comprar y vender productos.</div></div></div></div></div>`;
+
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const campo=f=>{
+  const v=esc(estado.datos[f.id]);
+  const inner=f.tipo==='area'
+    ?`<textarea id="${f.id}" rows="3" maxlength="250" placeholder="${f.ph||''}">${v}</textarea>`
+    :`<input id="${f.id}" type="${f.tipo||'text'}" placeholder="${f.ph||''}" value="${v}" ${f.max?`maxlength="${f.max}"`:''} ${f.num?'inputmode="numeric"':''} ${f.tipo==='date'?`max="${hoy}"`:''} autocomplete="off">`;
+  return `<label class="cmp ${f.span?'span2':''}" data-f="${f.id}"><span>${f.et} <i class="req">*</i></span><span class="entrada">${inner}${f.ico?`<span class="ico">${ico[f.ico]}</span>`:''}</span>${f.hint?`<small class="hint">${f.hint}</small>`:''}</label>`;
+};
+const catsHTML=()=>`<div class="cmp" data-f="cats"><span>Elige las categorías que más te agradan <i class="req">*</i></span><div class="cats">${CATS.map(([n,c])=>`<button type="button" class="cat" data-c="${n}" aria-pressed="${(estado.datos.cats||[]).includes(n)}"><span class="c" style="background:${c}">${catIco(n)}<span class="bd">${checkMini}</span></span>${n}</button>`).join('')}</div></div>`;
+const fotoHTML=()=>estado.datos.foto?`<img src="${estado.datos.foto}" alt="Foto">`:`${ico.foto}<span>Subir foto</span>`;
+
+function guardar(){
+  camposPaso(estado.paso).forEach(f=>{const el=document.getElementById(f.id);if(el)estado.datos[f.id]=el.value.trim()});
+  const z=document.getElementById('mostrarZona');if(z)estado.datos.mostrarZona=z.checked;
+}
+function pintarPasos(){
+  $('#pasos').innerHTML=PASOS.map((t,i)=>{
+    const n=i+1,c=n===estado.paso?'act':n<estado.paso?'hecho':'';
+    return `<button class="paso ${c}" data-n="${n}"><span class="n">${n<estado.paso?'✓':n}</span><span class="t">${t}</span></button>`;
+  }).join('');
+  document.querySelectorAll('.paso.hecho').forEach(b=>b.onclick=()=>ir(+b.dataset.n));
+}
+function ir(n){guardar();estado.paso=n;pintar();window.scrollTo({top:0,behavior:'smooth'})}
+
+function pintar(){
+  pintarPasos();
+  const v=$('#vista'),d=estado.datos;
+  if(estado.paso===1){
+    v.innerHTML=`<h1>¡Comencemos!</h1><p class="sub">Selecciona el tipo de perfil que deseas crear.</p>
+    <div class="tarjetas">
+      <article class="tarjeta ${estado.perfil==='persona'?'sel':''}"><h2>Persona</h2><div class="fila">${avatarPersona}<p>Para vender o comprar productos.</p></div><button class="btn" data-p="persona">Seleccionar ${flecha}</button></article>
+      <article class="tarjeta ${estado.perfil==='tienda'?'sel':''}"><h2>Tienda</h2><div class="fila">${avatarTienda}<p>Para negocios y comercios locales.</p></div><button class="btn" data-p="tienda">Seleccionar ${flecha}</button></article>
+    </div>`;
+    v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{estado.perfil=b.dataset.p;ir(2)});
+    return;
+  }
+  const [t,s]=titulos[estado.paso];
+  let cuerpo='';
+  if(estado.paso===2){
+    const info=F2.filter(f=>!f.dom),dom=F2.filter(f=>f.dom);
+    cuerpo=`<div class="tarjeta-form"><h3 class="sec">${ico.user} Información Personal</h3><div class="grid">${info.map(campo).join('')}</div>
+      <h3 class="sec dom">${ico.pin} Domicilio</h3><div class="grid">${dom.map(campo).join('')}</div></div>`;
+  }else if(estado.paso===3){
+    const lista=F3();
+    if(!esTienda()&&!d.perfilNombre&&d.publico)d.perfilNombre=d.publico;
+    const der=esTienda()?lista.map(campo).join(''):campo(lista[0])+catsHTML()+campo(lista[1]);
+    cuerpo=`<div class="tarjeta-form"><h3 class="sec">${ico.user} ${esTienda()?'Perfil público de tu tienda':'Tu perfil público'}</h3>
+      <div class="perfil"><div><button type="button" class="foto" id="foto">${fotoHTML()}</button><input type="file" id="archivo" accept="image/*" hidden><button type="button" class="quitar" id="quitarFoto" ${d.foto?'':'hidden'}>Quitar foto</button></div>
+      <div class="der">${der}<label class="chk"><input type="checkbox" id="mostrarZona" ${d.mostrarZona?'checked':''}> Mostrar mi zona en el perfil público</label></div></div></div>`;
+  }else if(estado.paso===4){
+    if(!d.telVerif&&d.telefono)d.telVerif=d.telefono;
+    cuerpo=`<div class="tarjeta-form"><div class="verif"><div class="ilus">${ilusTel}</div><div class="der">${F4.map(campo).join('')}</div></div>
+      <div class="aviso"><div class="sms">${ilusSms}</div><div><b>Te enviaremos un código por SMS</b><span>Asegúrate de que tu número sea correcto</span></div></div></div>`;
+  }else{
+    cuerpo=resumenFinal();
+  }
+  v.innerHTML=`<h1>${t}</h1><p class="sub chico">${s}</p>
+   <div class="ancho">${cuerpo}<p class="error" id="err" role="alert"></p>
+   <div class="acciones amplio"><button class="btn btn-sec" id="atras">${flechaIzq} Regresar</button><button class="btn" id="sig">${estado.paso===5?'Finalizar y entrar '+flecha:'Continuar '+flecha}</button></div></div>`;
+  $('#atras').onclick=()=>ir(estado.paso-1);
+  $('#sig').onclick=siguiente;
+
+  if(estado.paso===3){
+    const f=$('#foto'),a=$('#archivo');
+    f.onclick=()=>a.click();
+    $('#quitarFoto').onclick=()=>{delete estado.datos.foto;a.value='';f.innerHTML=fotoHTML();$('#quitarFoto').hidden=true};
+    a.onchange=()=>{
+      const file=a.files[0];if(!file)return;
+      const r=new FileReader();r.onload=()=>{estado.datos.foto=r.result;f.innerHTML=fotoHTML();$('#quitarFoto').hidden=false};r.readAsDataURL(file);
+    };
+    v.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{
+      const set=new Set(estado.datos.cats||[]);set.has(b.dataset.c)?set.delete(b.dataset.c):set.add(b.dataset.c);
+      estado.datos.cats=[...set];b.setAttribute('aria-pressed',set.has(b.dataset.c));
+    });
+  }
+}
+
+function validar(){
+  const d=estado.datos,n=estado.paso;
+  for(const f of camposPaso(n)){if(!d[f.id])return[f.id,'Completa el campo: '+f.et+'.']}
+  if(n===2){
+    if(!/^\S+@\S+\.\S+$/.test(d.correo))return['correo','Escribe un correo válido.'];
+    if(!d.password || d.password.length < 4)return['password','La contraseña debe tener al menos 4 caracteres.'];
+    if(!/^\d{10}$/.test(d.telefono))return['telefono','El teléfono debe tener 10 dígitos.'];
+  }
+  return null;
+}
+
+function siguiente(){
+  if(estado.paso < 5){
+    guardar();
+    const e=validar();
+    if(e){$('#err').textContent=e[1];return;}
+    ir(estado.paso+1);
+  } else {
+    // PASO FINAL: GUARDAR USUARIO Y CONECTAR CON EL MENÚ
+    guardar();
+    const users = JSON.parse(localStorage.getItem('mercaclick_users_v1') || '[]');
+    
+    // Crear el nuevo objeto de usuario
+    const nuevoUsuario = {
+      nombre: estado.datos.nombre || 'Usuario MercaClick',
+      handle: '@' + (estado.datos.publico || estado.datos.perfilNombre || 'usuario').toLowerCase().replace(/\s+/g,''),
+      correo: estado.datos.correo,
+      password: estado.datos.password,
+      telefono: estado.datos.telefono,
+      ciudad: [estado.datos.ciudad, estado.datos.colonia].filter(Boolean).join(', ') || 'Michoacán, México',
+      bio: estado.datos.descripcion || '',
+      avatar: estado.datos.foto || '',
+      tipo: estado.perfil
+    };
+
+    users.push(nuevoUsuario);
+    localStorage.setItem('mercaclick_users_v1', JSON.stringify(users));
+    localStorage.setItem('mercaclick_session_v1', JSON.stringify({ email: nuevoUsuario.correo }));
+
+    $('#vista').innerHTML = `<h1>¡Perfil Creado Exitosamente!</h1><p class="sub">Redirigiendo al panel principal...</p>`;
+    setTimeout(() => window.location.href = 'menu.html', 1000);
+  }
+}
+
+pintar();
+</script>
+</body>
+</html>
